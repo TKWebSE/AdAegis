@@ -3,6 +3,12 @@
 Ad + Aegis（守護の盾）。
 Chrome / Edge 用の Manifest V3 拡張機能の開発試作版です。
 
+## 画面（合成テスト）
+
+![AdAegisの保護状態・手動ルールの設定画面](docs/popup-preview.png)
+
+GitHub Actions Chromium run 52539100196 で拡張機能を実際に読み込んで撮影した画面。テスト専用の ads.example.test を登録した状態、対象外の拡張ページを表示。
+
 ## 内容
 - 手選定の広告・トラッキング関連16ドメインの第三者通信を遮断する静的ルール
 - 全体の ON / OFF、サイトごとの除外、手動ドメインルール、ローカル設定保存

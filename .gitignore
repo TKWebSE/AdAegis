@@ -1,5 +1,5 @@
 node_modules/
-popup-preview.png
+/popup-preview.png
 playwright-report/
 test-results/
 *.zip
