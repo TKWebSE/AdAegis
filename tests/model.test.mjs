@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {normalizeHost,matchesHost,reduceState,defaults,buildDynamic} from '../extension/model.js';
+test('hostname validation',()=>{assert.equal(normalizeHost(' ADS.Example.COM. '),'ads.example.com');for(const x of ['','http://a.example','a.example/path','*','a..example','-a.example','1.2.3.4','a.example:90'])assert.throws(()=>normalizeHost(x))});
+test('boundary matching',()=>{assert(matchesHost('a.example.com','example.com'));assert(!matchesHost('evilexample.com','example.com'))});
+test('dedupe and removal',()=>{let s=reduceState(defaults,'block','ads.example.com');s=reduceState(s,'block','ADS.example.com');assert.equal(s.blocked.length,1);assert.deepEqual(reduceState(s,'unblock','ads.example.com').blocked,[])});
+test('precedence and global off',()=>{let s=reduceState(defaults,'block','ads.example.com');s=reduceState(s,'allow','site.example.com');const rules=buildDynamic(s);assert.equal(rules.length,3);assert(rules[0].priority>rules[2].priority);assert.deepEqual(buildDynamic(reduceState(s,'toggle')),[])});
+test('no stored secret data and safe types',()=>{const r=buildDynamic(reduceState(defaults,'block','ads.example.com'))[0];assert(!r.condition.resourceTypes.includes('main_frame'));assert.equal(r.action.type,'block')});

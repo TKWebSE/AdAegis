@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AdAegis</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><img src="icons/icon48.png" alt=""><div><span class="eyebrow">LOCAL PRIVACY / 01</span><h1>AdAegis</h1></div><span class="version">v0.1</span></header>
+<main>
+<section class="hero"><div><span class="eyebrow">PROTECTION</span><h2 id="status">確認中</h2><p>通信ルールは端末内で実行</p></div><button id="toggle" class="switch" role="switch" aria-checked="false" aria-label="広告ブロック全体の切り替え" disabled><span></span></button></section>
+<section class="site"><span class="eyebrow">CURRENT SITE</span><p id="host">対象サイトを確認中…</p><button id="siteToggle" disabled>サイト設定</button><p class="hint">変更後はページを再読み込みしてください。</p></section>
+<section><h3>手動ブロック</h3><form id="add"><label for="domain" class="sr-only">ブロックするドメイン</label><input id="domain" placeholder="ads.example.com" required maxlength="253"><button id="addBtn" type="submit">追加</button></form><ul id="blocked"></ul></section>
+<section><h3>除外サイト</h3><ul id="allowed"></ul></section>
+<p id="notice" role="status" aria-live="polite"></p>
+</main><footer>外部送信なし · 閲覧履歴の収集なし<br>試作版：広告をすべて消す保証はありません</footer><script type="module" src="popup.js"></script></body></html>
