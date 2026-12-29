@@ -31,7 +31,7 @@ const assert=require('node:assert/strict');
     await popup.reload();await popup.waitForFunction(()=>!document.getElementById('toggle').disabled);await popup.locator('#toggle').click();await popup.getByText('保護 OFF').waitFor();await load(true);console.log('PASS global OFF restores request');
     await popup.locator('#toggle').click();await popup.getByText('保護 ON').waitFor();await load(false);console.log('PASS global ON restores blocking');
     await popup.reload();await popup.waitForFunction(()=>!document.getElementById('toggle').disabled);assert(await popup.getByText('ads.example.test',{exact:true}).count());console.log('PASS settings persist across popup reopen');
-    await popup.setViewportSize({width:360,height:530});await popup.screenshot({path:resolve(__dirname,'../popup-preview.png')});
+    await popup.setViewportSize({width:360,height:530});await popup.screenshot({path:resolve(__dirname,'../popup-preview.png'),fullPage:true});
     const manifest=await worker.evaluate(()=>chrome.runtime.getManifest());assert.deepEqual(manifest.permissions,['declarativeNetRequest','storage','activeTab']);
     console.log('PASS permissions and screenshot; synthetic server ad requests:',requests);
   }finally{await ctx?.close();await new Promise(ok=>server.close(ok));await rm(dir,{recursive:true,force:true})}
